@@ -1,0 +1,13 @@
+Console.OutputEncoding = System.Text.Encoding.UTF8;
+if (args.Contains("--test"))
+{
+    ReservationTest.Run();
+    return;
+}
+var course = new Course("Java Advanced", 10000, 1);
+var service = new ReservationService(course);
+Console.WriteLine("Vullnet " + service.Reserve(new Student("Vullnet", "STUDENT")));
+Console.WriteLine("Ben " + service.Reserve(new Student("Ben", "STANDARD")));
+Console.WriteLine(service.Messages[0]);
+Console.WriteLine("Pagesat në centë [" + string.Join(", ", service.Charges) + "]");
+Console.WriteLine("Vende të lira " + course.Seats);
